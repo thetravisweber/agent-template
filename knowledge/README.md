@@ -1,0 +1,1 @@
+One markdown file per durable topic or entity. Read the relevant file before opining; update it when facts change, dating any figures. Full detail lives here so CLAUDE.md can stay a summary with links.
