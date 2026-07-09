@@ -58,3 +58,7 @@ This file is yours to keep current. Update it when the client asks you to, and
 proactively when a happy path for a recurring request proves out — record it under
 Common Tasks so future sessions don't re-derive it. Keep entries short and concrete;
 full domain detail belongs in `knowledge/`, not here.
+
+At the end of any substantial task, run `/remember-review` — it consolidates the
+session into this file (proven happy paths), `knowledge/` (durable facts, dated), and
+auto-memory, before the session closes.
