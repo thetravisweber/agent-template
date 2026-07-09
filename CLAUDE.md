@@ -29,8 +29,6 @@ to expect.]
   in `scripts/`.
 - `references/` — articles and downloads from the internet. **Exception:** data files
   (datasheets, spreadsheets) go in `data/01_input/`, not here.
-- `sheets/` — the client's manual spreadsheets. Don't drop generated output here —
-  generated products belong in `data/`.
 - `data/` — staged data pipeline; see `data/README.md` for the full rules. Summary:
   nothing at the root except the README; `01_input` incoming data, `02_transform`
   transformation scripts, `03_intermediate` script outputs (subdir per approach),
