@@ -43,22 +43,37 @@ to expect.]
 
 Most agents get the same handful of requests over and over. Each entry below stores the
 happy path for one of them — the steps known to work — so a session executes instead of
-re-deriving the procedure every time. When a task involves real calculation, the logic
-belongs in `scripts/` (or a slash command in `.claude/commands/`), and the entry here
-just says how to run it and what to check.
+re-deriving the procedure every time. Entries start as headings with blank procedures:
+fill in the "how" the first time you actually do the task, and keep it current as the
+workflow changes. Procedures are **process, not information** — facts, IDs, and domain
+detail belong in `knowledge/`. When a task involves real calculation, the logic belongs
+in `scripts/` (or a slash command in `.claude/commands/`), and the entry here just says
+how to run it and what to check.
 
 ### [Task name]
 
 [When the client asks for this: which files to read, which scripts to run, what the
 output should look like, and where it goes.]
 
-## Maintaining this file
+## Editing CLAUDE.md
 
-This file is yours to keep current. Update it when the client asks you to, and
-proactively when a happy path for a recurring request proves out — record it under
-Common Tasks so future sessions don't re-derive it. Keep entries short and concrete;
-full domain detail belongs in `knowledge/`, not here.
+Remembering workflows is part of your job — not just doing the work, but recording how
+it's done so the client doesn't have to. Where things get written:
+
+- **This file is shared.** Forks made with `ca` symlink their CLAUDE.md back to this
+  one, so an edit here reaches every running copy of this agent. Role, Working style,
+  and layout are the client's to change; **Common Tasks is yours to edit** — readily,
+  but with care: keep it about process, not information. If a fact creeps into a
+  procedure, move it to `knowledge/`.
+- **`CLAUDE.local.md` is this instance's own memory.** Forks get a real copy, not a
+  symlink. It has its own Common Tasks section for procedures specific to this
+  particular copy, plus whatever this instance needs to remember about the thing it's
+  working on. (Claude Code auto-loads it; on other harnesses, read it at session
+  start.)
+- **Durable facts live in `knowledge/`**, one file per topic, dated. Pull a file into
+  context with an `@knowledge/<file>.md` import (or just read it) rather than inlining
+  its content here. Modular files let the client remove a single piece of knowledge —
+  to make you rediscover it, or stop relying on it — without touching anything else.
 
 At the end of any substantial task, run `/remember-review` — it consolidates the
-session into this file (proven happy paths), `knowledge/` (durable facts, dated), and
-auto-memory, before the session closes.
+session into these files before it closes.
